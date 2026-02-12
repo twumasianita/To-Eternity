@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nana Yaa & Yaw | Our Love Story</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold-dark: #B8860B;
+            --gold-medium: #D4AF37;
+            --gold-light: #F5D76E;
+            --gold-very-light: #FFF8E1;
+            --white: #FFFFFF;
+            --off-white: #FFFDF8;
+            --text-dark: #333333;
+            --text-light: #555555;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(180deg, var(--gold-medium) 0%, var(--gold-light) 30%, var(--gold-very-light) 60%, var(--off-white) 100%);
+            font-family: 'Quicksand', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(212, 175, 55, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(212, 175, 55, 0.15) 0%, transparent 25%),
+                radial-gradient(circle at 30% 70%, rgba(245, 215, 110, 0.1) 0%, transparent 30%);
+            z-index: -1;
+        }
+        
+        /* Sparkle animation */
+        @keyframes sparkle {
+            0% { transform: scale(0); opacity: 0.8; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(0.8); opacity: 0; }
+        }
+        
+        .sparkle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--gold-medium);
+            box-shadow: 0 0 10px 2px var(--gold-light);
+            animation: sparkle 3s infinite;
+            z-index: -1;
+        }
+        
+        /* Connect Four piece animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+        
+        .connect-four-piece {
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: var(--gold-medium);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            animation: float 6s infinite;
+            z-index: -1;
+            opacity: 0.7;
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.85);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--gold-dark);
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.15rem;
+            padding: 0.5rem 0.8rem;
+            border-radius: 30px;
+            transition: var(--transition);
+            position: relative;
+            letter-spacing: 1px;
+        }
+        
+        nav ul li a:hover, 
+        nav ul li a.active {
+            background: var(--gold-very-light);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%) scaleX(0);
+            width: 70%;
+            height: 3px;
+            background: var(--gold-medium);
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+        
+        nav ul li a:hover::after,
+        nav ul li a.active::after {
+            transform: translateX(-50%) scaleX(1);
+        }
+        
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 100px 2rem 4rem;
+        }
+        
+        section {
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+            padding: 3.5rem 3rem;
+            margin-bottom: 4rem;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        
+        section:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.18);
+        }
+        
+        section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, var(--gold-dark), var(--gold-medium), var(--gold-light));
+            z-index: 1;
+        }
+        
+        .section-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.8rem;
+            text-align: center;
+            color: var(--gold-dark);
+            margin-bottom: 2.5rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gold-medium);
+            border-radius: 2px;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.4rem;
+            color: var(--gold-medium);
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Who We Are Section */
+        .couple-intro {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+            align-items: center;
+            margin-top: 1.5rem;
+        }
+        
+        .intro-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .intro-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--gold-dark);
+            margin-bottom: 1rem;
+            position: relative;
+            padding-bottom: 8px;
+        }
+        
+        .intro-text h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--gold-light);
+            border-radius: 2px;
+        }
+        
+        .couple-photos {
+            display: flex;
+            flex: 1;
+            min-width: 300px;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+        
+        .couple-photos img {
+            width: 48%;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            transition: var(--transition);
+            border: 4px solid var(--gold-very-light);
+        }
+        
+        .couple-photos img:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 12px 30px rgba(212, 175, 55, 0.4);
+        }
+        
+        /* Where It Began Section */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 2.5rem auto 0;
+            padding-left: 40px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 20px;
+            height: calc(100% - 40px);
+            width: 4px;
+            background: var(--gold-light);
+            border-radius: 5px;
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2.5rem;
+            padding-left: 35px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -28px;
+            top: 5px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--gold-medium);
+            border: 4px solid var(--white);
+            box-shadow: 0 0 0 4px var(--gold-light);
+        }
+        
+        .timeline-date {
+            font-weight: 700;
+            color: var(--gold-dark);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        
+        .memory-photo {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 20px;
+            margin: 1.5rem auto;
+            display: block;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            border: 5px solid var(--gold-very-light);
+            transition: var(--transition);
+        }
+        
+        .memory-photo:hover {
+            transform: scale(1.03);
+            box-shadow: 0 12px 35px rgba(212, 175, 55, 0.35);
+        }
+        
+        /* What I Love Section */
+        .love-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .love-item {
+            background: var(--gold-very-light);
+            border-radius: 20px;
+            padding: 1.8rem;
+            text-align: center;
+            transition: var(--transition);
+            border: 2px solid var(--gold-light);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .love-item::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%);
+            transform: rotate(30deg);
+            transition: var(--transition);
+            z-index: 0;
+        }
+        
+        .love-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+        }
+        
+        .love-item:hover::before {
+            transform: rotate(30deg) translate(20%, 20%);
+        }
+        
+        .love-item i {
+            font-size: 2.5rem;
+            color: var(--gold-dark);
+            margin-bottom: 1rem;
+            display: block;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .love-item h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            margin-bottom: 0.8rem;
+            color: var(--gold-dark);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .love-item p {
+            position: relative;
+            z-index: 1;
+            color: var(--text-dark);
+        }
+        
+        /* Our Future Section */
+        .future-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 2rem;
+        }
+        
+        .dream-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            width: 100%;
+            margin-top: 2rem;
+        }
+        
+        .dream-card {
+            background: linear-gradient(135deg, var(--off-white) 0%, var(--gold-very-light) 100%);
+            border-radius: 25px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            border: 2px solid var(--gold-light);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .dream-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, rgba(255, 255, 255, 0) 70%);
+            transform: rotate(45deg);
+            z-index: 0;
+        }
+        
+        .dream-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.25);
+        }
+        
+        .dream-card i {
+            font-size: 3rem;
+            color: var(--gold-medium);
+            margin-bottom: 1.2rem;
+            display: block;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .dream-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--gold-dark);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .dream-card p {
+            position: relative;
+            z-index: 1;
+            color: var(--text-dark);
+        }
+        
+        .proposal {
+            background: var(--gold-very-light);
+            border-left: 5px solid var(--gold-medium);
+            padding: 1.8rem;
+            border-radius: 0 20px 20px 0;
+            margin: 2.5rem 0;
+            font-style: italic;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.7rem;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .proposal::before, .proposal::after {
+            content: """;
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: var(--gold-medium);
+            position: absolute;
+            opacity: 0.6;
+        }
+        
+        .proposal::before {
+            top: -20px;
+            left: 10px;
+        }
+        
+        .proposal::after {
+            content: """;
+            bottom: -40px;
+            right: 10px;
+            transform: rotate(180deg);
+        }
+        
+        /* Music & Playlist Section */
+        .music-section {
+            text-align: center;
+        }
+        
+        .spotify-embed {
+            max-width: 600px;
+            margin: 2.5rem auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            background: #1DB954;
+            padding: 1.5rem;
+            position: relative;
+        }
+        
+        .spotify-embed::before {
+            content: '🎵';
+            position: absolute;
+            top: -20px;
+            right: 20px;
+            font-size: 4rem;
+            opacity: 0.2;
+        }
+        
+        .playlist-placeholder {
+            background: linear-gradient(135deg, #1ED760 0%, #1DB954 100%);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+        }
+        
+        .playlist-placeholder h4 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .playlist-placeholder p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+        
+        .spotify-btn {
+            display: inline-block;
+            background: white;
+            color: #1DB954;
+            padding: 10px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            margin-top: 1rem;
+            transition: var(--transition);
+            border: 2px solid white;
+        }
+        
+        .spotify-btn:hover {
+            background: #1DB954;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .music-note {
+            font-size: 3.5rem;
+            color: var(--gold-medium);
+            margin: 1.5rem 0;
+            animation: bounce 1.5s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        /* Photo Gallery */
+        .gallery-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--gold-dark);
+            margin: 2.5rem 0 1.5rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .gallery-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--gold-medium);
+            border-radius: 2px;
+        }
+        
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 1.5rem;
+        }
+        
+        .gallery-item {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+            transition: var(--transition);
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+        }
+        
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.3) 0%, transparent 70%);
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .gallery-item:hover::before {
+            opacity: 1;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem 4rem;
+            margin-top: 2rem;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: var(--gold-dark);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            margin-top: 1rem;
+            color: var(--gold-medium);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .signature::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--gold-medium);
+            opacity: 0.7;
+        }
+        
+        .hearts {
+            margin-top: 1.5rem;
+            font-size: 2.5rem;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        
+        /* Easter Egg */
+        .easter-egg {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: var(--gold-medium);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            z-index: 2000;
+            transition: var(--transition);
+            animation: bounce 2s infinite;
+        }
+        
+        .easter-egg:hover {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .secret-message {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(245, 215, 110, 0.95);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .secret-message.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .secret-message h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: var(--gold-dark);
+            margin-bottom: 1.5rem;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .secret-message p {
+            font-size: 2.2rem;
+            max-width: 700px;
+            margin-bottom: 2.5rem;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+        }
+        
+        .close-secret {
+            background: var(--gold-dark);
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .close-secret:hover {
+            background: var(--gold-medium);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1.2rem;
+                flex-wrap: wrap;
+            }
+            
+            nav ul li a {
+                font-size: 1rem;
+                padding: 0.4rem 0.7rem;
+            }
+            
+            .section-title {
+                font-size: 3rem;
+            }
+            
+            section {
+                padding: 2.5rem 2rem;
+                margin-bottom: 2.5rem;
+            }
+            
+            .couple-intro {
+                flex-direction: column;
+            }
+            
+            .couple-photos {
+                width: 100%;
+            }
+            
+            .couple-photos img {
+                width: 48%;
+            }
+            
+            .timeline {
+                padding-left: 30px;
+            }
+            
+            .timeline::before {
+                left: 10px;
+            }
+            
+            .timeline-item::before {
+                left: -25px;
+                width: 20px;
+                height: 20px;
+            }
+            
+            .love-list, .dream-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .proposal {
+                font-size: 1.5rem;
+                padding: 1.5rem;
+            }
+            
+            footer {
+                padding: 2rem 1.5rem;
+                font-size: 1.6rem;
+            }
+            
+            .signature {
+                font-size: 2.2rem;
+            }
+            
+            .spotify-embed {
+                max-width: 100%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            nav {
+                padding: 1rem 2%;
+            }
+            
+            nav ul {
+                gap: 0.8rem;
+            }
+            
+            nav ul li a {
+                font-size: 0.95rem;
+                padding: 0.3rem 0.6rem;
+            }
+            
+            .section-title {
+                font-size: 2.6rem;
+            }
+            
+            section {
+                padding: 2rem 1.5rem;
+            }
+            
+            .couple-photos img {
+                width: 100%;
+            }
+            
+            .memory-photo {
+                max-width: 100%;
+            }
+            
+            .proposal {
+                font-size: 1.4rem;
+                padding: 1.2rem;
+            }
+            
+            footer {
+                font-size: 1.4rem;
+            }
+            
+            .hearts {
+                font-size: 2rem;
+            }
+            
+            .music-note {
+                font-size: 2.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#who-we-are" class="active">Who We Are</a></li>
+            <li><a href="#where-it-began">Where It Began</a></li>
+            <li><a href="#love-about-him">What I Love</a></li>
+            <li><a href="#our-future">Our Future</a></li>
+            <li><a href="#our-music">Our Music</a></li>
+        </ul>
+    </nav>
+    
+    <!-- Main Content -->
+    <main>
+        <!-- Who We Are Section -->
+        <section id="who-we-are">
+            <h2 class="section-title">Nana Yaa & Yaw</h2>
+            <p class="section-subtitle">Two souls, one beautiful journey</p>
+            
+            <div class="couple-intro">
+                <div class="intro-text">
+                    <h3>Nana Yaa</h3>
+                    <p>I'm a lawyer by profession, but my heart belongs to fantasy novels and music. There's nothing better than getting lost in a magical world between pages or dancing around the living room to our favorite songs. I believe in fairy tales, happy endings, and finding magic in everyday moments.</p>
+                    <br>
+                    <h3>Yaw</h3>
+                    <p>He's a cybersecurity professional who protects the digital world by day, and explores the real one by night. He has an insatiable appetite for adventure and even better food. Whether he's planning our next trip or hunting down the best local restaurant, he knows how to make life deliciously exciting.</p>
+                    <br>
+                    <p>Together, we're the perfect balance — I bring the magic and stories, he brings the logic and adventure. We're two different souls who found each other and decided to write our story together.</p>
+                </div>
+                <div class="couple-photos">
+                    <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Nana Yaa">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Yaw">
+                </div>
+            </div>
+        </section>
+        
+        <!-- Where It All Began Section -->
+        <section id="where-it-began">
+            <h2 class="section-title">Our Beginning</h2>
+            <p class="section-subtitle">How a game of Connect Four changed everything</p>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <span class="timeline-date">The Day Everything Changed</span>
+                    <h3>Connect Four</h3>
+                    <p>We met playing Connect Four. He says it was my smile and laugh that drew him in from across the room. For me, it was his quiet demeanor — calm, steady, and intriguing. We started talking, and hours flew by like minutes. Who knew a simple game could lead to the most important connection of our lives?</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-date">Our First Date</span>
+                    <h3>The Football Match</h3>
+                    <p>Our very first date was at a football match — which is hilariously ironic because neither of us actually likes football or soccer! But we didn't care. We spent the entire time talking, laughing, and stealing glances at each other instead of watching the game. It was perfect because it was <em>us</em> — not the sport.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-date">The Realization</span>
+                    <h3>Forever Baby</h3>
+                    <p>Somewhere between the Connect Four pieces falling into place and that awkward football date, we realized we were stuck with each other — in the best way possible. He became my forever baby, and I became his. And we've been inseparable ever since.</p>
+                </div>
+            </div>
+            
+            <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Our Story" class="memory-photo">
+        </section>
+        
+        <!-- What I Love About Him Section -->
+        <section id="love-about-him">
+            <h2 class="section-title">Why I Love Yaw</h2>
+            <p class="section-subtitle">A million little reasons</p>
+            
+            <div class="love-list">
+                <div class="love-item">
+                    <i class="fas fa-heart"></i>
+                    <h3>Always There</h3>
+                    <p>No matter what's happening, he's my constant. Through good days and bad, he's the steady presence I can always count on. He never lets me face anything alone.</p>
+                </div>
+                <div class="love-item">
+                    <i class="fas fa-brain"></i>
+                    <h3>Kind & Logical</h3>
+                    <p>He has the perfect balance of a kind heart and a brilliant, logical mind. He solves problems with patience and approaches life with wisdom that amazes me every day.</p>
+                </div>
+                <div class="love-item">
+                    <i class="fas fa-laugh"></i>
+                    <h3>Makes Me Laugh</h3>
+                    <p>His sense of humor is my favorite thing. He knows exactly how to make me laugh, even on my hardest days. Our inside jokes are my treasure.</p>
+                </div>
+                <div class="love-item">
+                    <i class="fas fa-user-check"></i>
+                    <h3>Gets Me</h3>
+                    <p>He understands me in ways no one else does. He knows when I need space, when I need a hug, and when I just need someone to listen without trying to fix everything.</p>
+                </div>
+                <div class="love-item">
+                    <i class="fas fa-bolt"></i>
+                    <h3>Pushes Me</h3>
+                    <p>He believes in me even when I don't believe in myself. He pushes me to be my absolute best, not because he wants me to change, but because he sees my potential and won't let me settle for less.</p>
+                </div>
+                <div class="love-item">
+                    <i class="fas fa-infinity"></i>
+                    <h3>Forever Baby</h3>
+                    <p>He's my forever baby. We're stuck with each other forever, and I wouldn't have it any other way. We'll scale all obstacles together, hand in hand.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Our Future Together Section -->
+        <section id="our-future">
+            <h2 class="section-title">Our Tomorrow</h2>
+            <p class="section-subtitle">Dreaming side by side</p>
+            
+            <div class="future-container">
+                <p>They say the best thing to hold onto in life is each other. With you, Yaw, I'm not just holding on—I'm flying. Every day with you feels like the beginning of something beautiful, and I can't wait to see where our journey takes us next.</p>
+                
+                <div class="proposal">
+                    "I promise to be your adventure partner, your safe harbor, your biggest fan, and your favorite hello and hardest goodbye. I'll be the one who always saves you the last bite, holds your hand during scary movies, and dances with you in the kitchen at midnight."
+                </div>
+                
+                <div class="dream-cards">
+                    <div class="dream-card">
+                        <i class="fas fa-plane"></i>
+                        <h3>World Explorers</h3>
+                        <p>From hidden beaches to mountain peaks, we'll travel the world together, collecting stamps in our passports and memories in our hearts.</p>
+                    </div>
+                    <div class="dream-card">
+                        <i class="fas fa-home"></i>
+                        <h3>Our Cabin</h3>
+                        <p>A little cabin near a stream, where we can grow old together. Mornings with coffee on the porch, evenings with books by the fire, and a lifetime of love in between.</p>
+                    </div>
+                    <div class="dream-card">
+                        <i class="fas fa-heart"></i>
+                        <h3>Forever Together</h3>
+                        <p>No matter what obstacles come our way, we'll scale them all together. Because we're stuck with each other forever, and that's exactly how we want it.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Our Music Section -->
+        <section id="our-music">
+            <h2 class="section-title">Our Soundtrack</h2>
+            <p class="section-subtitle">The songs that tell our story</p>
+            
+            <div class="music-note">
+                <i class="fas fa-music"></i>
+            </div>
+            
+            <p>Music has always been our language. From dancing in the kitchen to road trip playlists, these are the songs that remind us of us.</p>
+            
+            <div class="spotify-embed">
+                <div class="playlist-placeholder">
+                    <i class="fab fa-spotify" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                    <h4>Insert Your Spotify Playlist Here</h4>
+                    <p>To add your playlist:</p>
+                    <ol style="text-align: left; margin: 1rem 0; font-size: 0.9rem;">
+                        <li>Go to your Spotify playlist</li>
+                        <li>Click the three dots (...) → Share → Embed playlist</li>
+                        <li>Copy the iframe code</li>
+                        <li>Paste it where this placeholder is</li>
+                    </ol>
+                    <a href="https://open.spotify.com" target="_blank" class="spotify-btn">
+                        <i class="fab fa-spotify"></i> Get Your Embed Code
+                    </a>
+                </div>
+            </div>
+            
+            <p style="margin-top: 1.5rem; font-style: italic; color: var(--gold-medium);">
+                "Music is the shorthand of emotion." — Leo Tolstoy
+            </p>
+        </section>
+        
+        <!-- Photo Gallery -->
+        <section>
+            <h3 class="gallery-title">Our Favorite Moments</h3>
+            <div class="photo-gallery">
+                <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1516483638261-f4db3d3d87c4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1542736671-85e60563b469?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1515260268569-1d5a53dd3c4c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1516100837999-824b5afdad8d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1515186026160-c9042a660f3a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1516749263997-2c715c7a1f11?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1516387918583-1c6a56aad21e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80');"></div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <p>And so, our story continues...</p>
+        <div class="signature">With all my love, Nana Yaa & Yaw</div>
+        <div class="hearts">
+            <i class="fas fa-heart"></i>
+            <i class="fas fa-heart"></i>
+            <i class="fas fa-heart"></i>
+        </div>
+    </footer>
+    
+    <!-- Easter Egg -->
+    <div class="easter-egg" id="easterEgg">
+        <i class="fas fa-heart"></i>
+    </div>
+    
+    <div class="secret-message" id="secretMessage">
+        <h2>To My Forever Baby 💛</h2>
+        <p>"We are stuck with each other forever, and we will scale all obstacles together."</p>
+        <p>Thank you for being my constant, my adventure partner, and my forever baby. I love you more than words can say.</p>
+        <button class="close-secret" id="closeSecret">Close My Heart</button>
+    </div>
+    
+    <script>
+        // Navigation active state
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('nav ul li a');
+            const sections = document.querySelectorAll('section');
+            
+            // Set active link on scroll
+            window.addEventListener('scroll', () => {
+                let current = '';
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 100;
+                    if (pageYOffset >= sectionTop) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').substring(1) === current) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+            
+            // Smooth scrolling for navigation links
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    
+                    if (targetSection) {
+                        window.scrollTo({
+                            top: targetSection.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                    
+                    // Close mobile menu if open
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Easter egg functionality
+            const easterEgg = document.getElementById('easterEgg');
+            const secretMessage = document.getElementById('secretMessage');
+            const closeSecret = document.getElementById('closeSecret');
+            
+            easterEgg.addEventListener('click', () => {
+                secretMessage.classList.add('show');
+                document.body.style.overflow = 'hidden';
+            });
+            
+            closeSecret.addEventListener('click', () => {
+                secretMessage.classList.remove('show');
+                document.body.style.overflow = 'auto';
+            });
+            
+            // Create sparkles
+            function createSparkle() {
+                const sparkle = document.createElement('div');
+                sparkle.classList.add('sparkle');
+                
+                // Random position
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                sparkle.style.left = `${posX}%`;
+                sparkle.style.top = `${posY}%`;
+                
+                // Random size
+                const size = Math.random() * 6 + 2;
+                sparkle.style.width = `${size}px`;
+                sparkle.style.height = `${size}px`;
+                
+                // Random animation delay
+                sparkle.style.animationDelay = `${Math.random() * 2}s`;
+                
+                document.body.appendChild(sparkle);
+                
+                // Remove after animation
+                setTimeout(() => {
+                    sparkle.remove();
+                }, 3000);
+            }
+            
+            // Create Connect Four pieces
+            function createConnectFourPiece() {
+                const piece = document.createElement('div');
+                piece.classList.add('connect-four-piece');
+                
+                // Random position
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 30 + 70; // Start from bottom
+                piece.style.left = `${posX}%`;
+                piece.style.top = `${posY}%`;
+                
+                // Random color (gold variations)
+                const colors = ['#D4AF37', '#F5D76E', '#B8860B', '#FFF8E1'];
+                piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+                
+                // Random animation delay and duration
+                const duration = Math.random() * 4 + 4;
+                piece.style.animationDuration = `${duration}s`;
+                piece.style.animationDelay = `${Math.random() * 3}s`;
+                
+                document.body.appendChild(piece);
+                
+                // Remove after animation
+                setTimeout(() => {
+                    piece.remove();
+                }, (duration + 3) * 1000);
+            }
+            
+            // Create sparkles periodically
+            setInterval(createSparkle, 300);
+            
+            // Create Connect Four pieces periodically
+            setInterval(createConnectFourPiece, 800);
+            
+            // Create initial sparkles and pieces
+            for (let i = 0; i < 20; i++) {
+                setTimeout(createSparkle, i * 150);
+                setTimeout(createConnectFourPiece, i * 200);
+            }
+        });
+    </script>
+</body>
+</html>
